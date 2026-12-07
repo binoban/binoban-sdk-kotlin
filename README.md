@@ -23,6 +23,10 @@ This repository contains SDK integration guidance and a Compose Multiplatform re
 
 The example app's OS requirements are higher than the SDK's Android minimum. Use the checked-in Gradle wrapper and an Android Studio version compatible with Android Gradle Plugin 8.9.3.
 
+## Tested against
+
+Verified with SDK 1.4.0 Maven artifacts on an arm64 Android 15 (API 35) emulator and an iPhone 17 simulator running iOS 26.5 with Xcode 27.2. Both builds exercised Track, Identify, Screen, Flush, Reset, Settings, and the JSON preview.
+
 ## Get started
 
 ### 1. Add the SDK dependency
@@ -33,7 +37,7 @@ For an Android app:
 
 ```kotlin
 dependencies {
-    implementation("io.binoban.sdk:sdk-android:1.3.0")
+    implementation("io.binoban.sdk:sdk-android:1.4.0")
 }
 ```
 
@@ -41,7 +45,7 @@ For a Kotlin Multiplatform app:
 
 ```kotlin
 commonMain.dependencies {
-    implementation("io.binoban.sdk:sdk:1.3.0")
+    implementation("io.binoban.sdk:sdk:1.4.0")
 }
 ```
 
@@ -108,6 +112,7 @@ For iOS, open `iosApp/iosApp.xcodeproj` in Xcode, select your signing team and d
 | --- | --- |
 | Track | Named events with custom properties |
 | Identify | User IDs and custom traits |
+| Screen | Screen views with custom properties |
 | Flush | Request delivery of buffered events |
 | Reset | Clear the current identity and reset SDK state |
 | Settings | Debug logs, SDK enablement, flush thresholds, and configuration |

@@ -1,8 +1,10 @@
 package io.binoban.sdk.demo.kmp
 
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -66,7 +68,7 @@ private val DarkColors = darkColorScheme(
 )
 
 enum class DemoTab(val label: String) {
-    TRACK("Track"), IDENTIFY("Identify"), SETTINGS("Settings")
+    TRACK("Track"), IDENTIFY("Identify"), SCREEN("Screen"), SETTINGS("Settings")
 }
 
 data class Field(val id: Int, val key: String = "", val value: String = "")
@@ -108,18 +110,19 @@ fun MainScreen(binoban: Binoban, modifier: Modifier = Modifier) {
             .verticalScroll(rememberScrollState())
             .padding(top = 8.dp)
     ) {
-        // Tab row: TRACK / IDENTIFY / SETTINGS
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp)
                 .clip(RoundedCornerShape(8.dp))
                 .background(MaterialTheme.colorScheme.surfaceVariant)
+                .horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.SpaceEvenly
         ) {
             DemoTab.entries.forEach { tab ->
                 Box(
                     modifier = Modifier
-                        .weight(1f)
+                        .defaultMinSize(minWidth = 53.dp)
                         .clip(RoundedCornerShape(8.dp))
                         .background(
                             if (selectedTab == tab) MaterialTheme.colorScheme.primary
@@ -139,7 +142,7 @@ fun MainScreen(binoban: Binoban, modifier: Modifier = Modifier) {
                             }
                             selectedTab = tab
                         }
-                        .padding(vertical = 10.dp),
+                        .padding(horizontal = 6.dp, vertical = 10.dp),
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
@@ -148,7 +151,8 @@ fun MainScreen(binoban: Binoban, modifier: Modifier = Modifier) {
                                 else MaterialTheme.colorScheme.primary,
                         fontWeight = if (selectedTab == tab) FontWeight.Bold
                                      else FontWeight.Normal,
-                        style = MaterialTheme.typography.labelLarge
+                        style = MaterialTheme.typography.labelLarge,
+                        maxLines = 1
                     )
                 }
             }
@@ -202,7 +206,13 @@ fun MainScreen(binoban: Binoban, modifier: Modifier = Modifier) {
                     value = eventName,
                     onValueChange = { eventName = it },
                     label = {
-                        Text(if (selectedTab == DemoTab.TRACK) "Event Name" else "User ID")
+                        Text(
+                            when (selectedTab) {
+                                DemoTab.IDENTIFY -> "User ID"
+                                DemoTab.SCREEN -> "Screen Name"
+                                else -> "Event Name"
+                            }
+                        )
                     },
                     modifier = Modifier
                         .fillMaxWidth()
@@ -269,6 +279,14 @@ fun MainScreen(binoban: Binoban, modifier: Modifier = Modifier) {
                                 buildJsonObject {
                                     put("type", "track")
                                     put("event", eventName)
+                                    put("properties", props)
+                                }
+                            }
+                            DemoTab.SCREEN -> {
+                                binoban.screen(eventName, props)
+                                buildJsonObject {
+                                    put("type", "screen")
+                                    put("name", eventName)
                                     put("properties", props)
                                 }
                             }
