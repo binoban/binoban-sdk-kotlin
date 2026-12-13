@@ -25,7 +25,7 @@ The example app's OS requirements are higher than the SDK's Android minimum. Use
 
 ## Tested against
 
-Verified with SDK 1.4.0 Maven artifacts on an arm64 Android 15 (API 35) emulator and an iPhone 17 simulator running iOS 26.5 with Xcode 27.2. Both builds exercised Track, Identify, Screen, Flush, Reset, Settings, and the JSON preview.
+Verified on December 13, 2026 with published SDK 1.4.0 artifacts resolved from Maven Central using fresh dependency caches, on an arm64 Android 15 (API 35) emulator and an iPhone 17 simulator running iOS 26.5 with Xcode 27.2. Both builds exercised Track, Identify, Screen, Flush, Reset, Settings, and the JSON preview; a test tracker received the flushed events. The resolved Android AAR and iOS simulator KLibs match the published release. iOS 15 runtime and signed-device qualification remain unverified.
 
 ## Get started
 
